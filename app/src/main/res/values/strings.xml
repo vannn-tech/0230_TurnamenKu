@@ -1,0 +1,114 @@
+<resources>
+    <string name="app_name">0230_TurnamenKu</string>
+
+    <!-- Umum -->
+    <string name="action_save">Simpan</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_ok">OK</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_retry">Coba Lagi</string>
+    <string name="cd_back">Kembali</string>
+    <string name="cd_add">Tambah</string>
+    <string name="cd_edit">Ubah</string>
+    <string name="cd_delete">Hapus</string>
+    <string name="cd_search">Cari</string>
+    <string name="msg_saved">Berhasil disimpan</string>
+    <string name="msg_deleted">Berhasil dihapus</string>
+    <string name="dialog_delete_title">Hapus data?</string>
+
+    <!-- Validasi -->
+    <string name="err_required">Wajib diisi</string>
+    <string name="err_too_long">Melebihi batas karakter</string>
+    <string name="err_email_invalid">Format email tidak valid</string>
+    <string name="err_password_min">Password minimal 8 karakter</string>
+    <string name="err_password_match">Konfirmasi password tidak sama</string>
+    <string name="err_date_order">Tanggal selesai tidak boleh sebelum tanggal mulai</string>
+    <string name="err_singkatan_len">Singkatan 2 sampai 5 karakter</string>
+    <string name="err_nomor_range">Nomor punggung berupa angka 0 sampai 999</string>
+
+    <!-- Autentikasi -->
+    <string name="title_login">Masuk</string>
+    <string name="title_register">Daftar Akun</string>
+    <string name="label_email">Email</string>
+    <string name="label_password">Password</string>
+    <string name="label_confirm_password">Konfirmasi password</string>
+    <string name="label_nama">Nama lengkap</string>
+    <string name="label_peran">Peran</string>
+    <string name="role_panitia">Panitia</string>
+    <string name="role_peserta">Peserta</string>
+    <string name="label_kode_panitia">Kode verifikasi panitia</string>
+    <string name="action_login">Masuk</string>
+    <string name="action_register">Daftar</string>
+    <string name="link_to_register">Belum punya akun? Daftar</string>
+    <string name="link_to_login">Sudah punya akun? Masuk</string>
+    <string name="msg_register_success">Registrasi berhasil, silakan masuk</string>
+    <string name="app_name_display">TurnamenKu</string>
+    <string name="tagline">Kelola turnamen dan klasemen dari ponsel</string>
+
+    <!-- Beranda -->
+    <string name="nav_home">Beranda</string>
+    <string name="nav_profile">Profil</string>
+    <string name="title_home">TurnamenKu</string>
+    <string name="search_turnamen">Cari nama, cabang, atau lokasi</string>
+    <string name="filter_all">Semua</string>
+    <string name="status_akan_datang">Akan datang</string>
+    <string name="status_berlangsung">Berlangsung</string>
+    <string name="status_selesai">Selesai</string>
+    <string name="empty_turnamen">Turnamen tidak ditemukan</string>
+    <string name="load_more">Muat lebih banyak</string>
+    <string name="by_panitia">Panitia: %1$s</string>
+    <string name="date_range">%1$s s.d. %2$s</string>
+
+    <!-- Form turnamen -->
+    <string name="title_turnamen_add">Tambah Turnamen</string>
+    <string name="title_turnamen_edit">Ubah Turnamen</string>
+    <string name="label_turnamen_nama">Nama turnamen</string>
+    <string name="label_cabang">Cabang (mis. Futsal, Voli)</string>
+    <string name="label_lokasi">Lokasi</string>
+    <string name="label_tanggal_mulai">Tanggal mulai</string>
+    <string name="label_tanggal_selesai">Tanggal selesai</string>
+    <string name="label_deskripsi">Deskripsi (opsional)</string>
+    <string name="label_status">Status</string>
+
+    <!-- Detail turnamen -->
+    <string name="title_turnamen_detail">Detail Turnamen</string>
+    <string name="tab_klasemen">Klasemen</string>
+    <string name="tab_pertandingan">Pertandingan</string>
+    <string name="tab_tim">Tim</string>
+    <string name="tab_pengumuman">Pengumuman</string>
+    <string name="coming_soon">Fitur ini akan tersedia pada pertemuan berikutnya.</string>
+    <string name="search_tim">Cari nama, singkatan, atau instansi</string>
+    <string name="empty_tim">Belum ada tim</string>
+    <string name="info_jumlah">%1$d tim, %2$d pertandingan</string>
+    <string name="dialog_delete_turnamen">Turnamen \"%1$s\" akan dihapus. Semua tim, pemain, dan pertandingan ikut terhapus.</string>
+    <string name="player_count">%1$d pemain</string>
+
+    <!-- Tim -->
+    <string name="title_tim_add">Tambah Tim</string>
+    <string name="title_tim_edit">Ubah Tim</string>
+    <string name="title_tim_detail">Detail Tim</string>
+    <string name="label_tim_nama">Nama tim</string>
+    <string name="label_singkatan">Singkatan (2 sampai 5 huruf)</string>
+    <string name="label_asal_instansi">Asal sekolah / kampus / komunitas</string>
+    <string name="label_nama_manajer">Nama manajer</string>
+    <string name="label_kontak">Kontak (opsional)</string>
+    <string name="dialog_delete_tim">Tim \"%1$s\" akan dihapus beserta seluruh pemainnya.</string>
+    <string name="manager_info">Manajer: %1$s</string>
+
+    <!-- Pemain -->
+    <string name="title_pemain_add">Tambah Pemain</string>
+    <string name="title_pemain_edit">Ubah Pemain</string>
+    <string name="label_pemain_nama">Nama pemain</string>
+    <string name="label_nomor_punggung">Nomor punggung (0 sampai 999)</string>
+    <string name="label_posisi">Posisi (opsional)</string>
+    <string name="label_aktif">Pemain aktif</string>
+    <string name="badge_tidak_aktif">Tidak aktif</string>
+    <string name="search_pemain">Cari nama, nomor, atau posisi</string>
+    <string name="empty_pemain">Belum ada pemain</string>
+    <string name="dialog_delete_pemain">Pemain \"%1$s\" akan dihapus.</string>
+
+    <!-- Profil -->
+    <string name="title_profile">Profil</string>
+    <string name="action_logout">Keluar</string>
+    <string name="profile_role">Peran: %1$s</string>
+</resources>
