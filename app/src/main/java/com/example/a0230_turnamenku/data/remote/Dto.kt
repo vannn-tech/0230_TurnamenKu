@@ -143,3 +143,34 @@ data class PemainRequest(
     val posisi: String? = null,
     val aktif: Boolean = true,
 )
+
+// ---------- Pertandingan ----------
+@Serializable
+data class PertandinganItem(
+    val id: Int,
+    @SerialName("turnamen_id") val turnamenId: Int,
+    @SerialName("tim_a_id") val timAId: Int,
+    @SerialName("tim_b_id") val timBId: Int,
+    @SerialName("tim_a_nama") val timANama: String,
+    @SerialName("tim_a_singkatan") val timASingkatan: String = "",
+    @SerialName("tim_b_nama") val timBNama: String,
+    @SerialName("tim_b_singkatan") val timBSingkatan: String = "",
+    val jadwal: String,
+    val lokasi: String? = null,
+    val putaran: Int = 1,
+    @SerialName("skor_a") val skorA: Int? = null,
+    @SerialName("skor_b") val skorB: Int? = null,
+    val status: String,
+)
+
+@Serializable
+data class PertandinganRequest(
+    @SerialName("tim_a_id") val timAId: Int,
+    @SerialName("tim_b_id") val timBId: Int,
+    val jadwal: String,
+    val lokasi: String? = null,
+    val putaran: Int,
+    @SerialName("skor_a") val skorA: Int? = null,
+    @SerialName("skor_b") val skorB: Int? = null,
+    val status: String,
+)

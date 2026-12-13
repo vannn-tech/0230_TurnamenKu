@@ -8,7 +8,7 @@ import retrofit2.http.PUT
 import retrofit2.http.Path
 import retrofit2.http.Query
 
-/** Daftar endpoint REST API (SRS Tabel 5). Cakupan saat ini: auth, turnamen, tim, pemain. */
+/** Daftar endpoint REST API (SRS Tabel 5). Cakupan saat ini: auth, turnamen, tim, pemain, pertandingan. */
 interface ApiService {
     // ----- Auth -----
     @POST("api/auth/register")
@@ -75,4 +75,24 @@ interface ApiService {
 
     @DELETE("api/pemain/{id}")
     suspend fun deletePemain(@Path("id") id: Int): EmptyResponse
+
+    // ----- Pertandingan -----
+    @GET("api/turnamen/{id}/pertandingan")
+    suspend fun getPertandinganList(
+        @Path("id") turnamenId: Int,
+        @Query("q") q: String? = null,
+        @Query("status") status: String? = null,
+    ): ApiResponse<List<PertandinganItem>>
+
+    @POST("api/turnamen/{id}/pertandingan")
+    suspend fun createPertandingan(@Path("id") turnamenId: Int, @Body body: PertandinganRequest): EmptyResponse
+
+    @GET("api/pertandingan/{id}")
+    suspend fun getPertandingan(@Path("id") id: Int): ApiResponse<PertandinganItem>
+
+    @PUT("api/pertandingan/{id}")
+    suspend fun updatePertandingan(@Path("id") id: Int, @Body body: PertandinganRequest): EmptyResponse
+
+    @DELETE("api/pertandingan/{id}")
+    suspend fun deletePertandingan(@Path("id") id: Int): EmptyResponse
 }
