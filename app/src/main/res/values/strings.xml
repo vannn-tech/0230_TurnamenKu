@@ -83,6 +83,28 @@
     <string name="dialog_delete_turnamen">Turnamen \"%1$s\" akan dihapus. Semua tim, pemain, dan pertandingan ikut terhapus.</string>
     <string name="player_count">%1$d pemain</string>
 
+    <!-- Pertandingan -->
+    <string name="status_terjadwal">Terjadwal</string>
+    <string name="status_ditunda">Ditunda</string>
+    <string name="search_pertandingan">Cari nama tim</string>
+    <string name="empty_pertandingan">Belum ada pertandingan</string>
+    <string name="versus">vs</string>
+    <string name="putaran_n">Putaran %1$d</string>
+    <string name="title_pertandingan_add">Tambah Pertandingan</string>
+    <string name="title_pertandingan_edit">Ubah Pertandingan / Skor</string>
+    <string name="label_tim_a">Tim A</string>
+    <string name="label_tim_b">Tim B</string>
+    <string name="label_tanggal_main">Tanggal pertandingan</string>
+    <string name="label_jam_main">Jam pertandingan</string>
+    <string name="label_lokasi_opsional">Lokasi (opsional)</string>
+    <string name="label_putaran">Putaran (1 atau lebih)</string>
+    <string name="label_skor">Skor %1$s</string>
+    <string name="err_pilih_tim">Pilih tim</string>
+    <string name="err_tim_sama">Tim A dan tim B tidak boleh sama</string>
+    <string name="err_putaran">Putaran berupa angka 1 sampai 255</string>
+    <string name="err_skor">Skor berupa angka 0 sampai 999</string>
+    <string name="dialog_delete_pertandingan">Pertandingan %1$s vs %2$s akan dihapus.</string>
+
     <!-- Tim -->
     <string name="title_tim_add">Tambah Tim</string>
     <string name="title_tim_edit">Ubah Tim</string>
