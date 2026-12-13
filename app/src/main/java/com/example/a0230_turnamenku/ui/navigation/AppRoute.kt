@@ -11,6 +11,7 @@ enum class AppRoute(val pattern: String) {
     TIM_FORM("tim_form/{turnamenId}?id={id}"),
     TIM_DETAIL("tim/{id}"),
     PEMAIN_FORM("pemain_form/{timId}?id={id}"),
+    PERTANDINGAN_FORM("pertandingan_form/{turnamenId}?id={id}"),
 }
 
 const val ARG_ID = "id"
@@ -23,3 +24,4 @@ fun turnamenDetail(id: Int) = "turnamen/$id"
 fun timForm(turnamenId: Int, id: Int? = null) = "tim_form/$turnamenId?id=${id ?: NO_ID}"
 fun timDetail(id: Int) = "tim/$id"
 fun pemainForm(timId: Int, id: Int? = null) = "pemain_form/$timId?id=${id ?: NO_ID}"
+fun pertandinganForm(turnamenId: Int, id: Int? = null) = "pertandingan_form/$turnamenId?id=${id ?: NO_ID}"

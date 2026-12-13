@@ -45,6 +45,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.a0230_turnamenku.R
 import com.example.a0230_turnamenku.data.local.Session
+import com.example.a0230_turnamenku.data.remote.PertandinganItem
 import com.example.a0230_turnamenku.data.remote.TimItem
 import com.example.a0230_turnamenku.data.remote.TurnamenDetail
 import com.example.a0230_turnamenku.ui.AppViewModelProvider
@@ -56,7 +57,9 @@ import com.example.a0230_turnamenku.ui.components.SearchField
 import com.example.a0230_turnamenku.ui.components.UiState
 import com.example.a0230_turnamenku.ui.components.formatTanggal
 import com.example.a0230_turnamenku.ui.components.statusLabel
+import com.example.a0230_turnamenku.ui.pertandingan.PertandinganTab
 
+private const val TAB_PERTANDINGAN = 1
 private const val TAB_TIM = 2
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -67,6 +70,8 @@ fun TurnamenDetailScreen(
     onEdit: (turnamenId: Int) -> Unit,
     onOpenTim: (timId: Int) -> Unit,
     onAddTim: (turnamenId: Int) -> Unit,
+    onAddPertandingan: (turnamenId: Int) -> Unit,
+    onEditPertandingan: (turnamenId: Int, pertandinganId: Int) -> Unit,
     viewModel: TurnamenDetailViewModel = viewModel(factory = AppViewModelProvider.Factory),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -74,6 +79,7 @@ fun TurnamenDetailScreen(
     val snackbar = remember { SnackbarHostState() }
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var showDelete by remember { mutableStateOf(false) }
+    var ptdToDelete by remember { mutableStateOf<PertandinganItem?>(null) }
     val deletedText = stringResource(R.string.msg_deleted)
 
     LifecycleResumeEffect(Unit) {
@@ -120,8 +126,10 @@ fun TurnamenDetailScreen(
         },
         snackbarHost = { SnackbarHost(snackbar) },
         floatingActionButton = {
-            if (isOwner && tab == TAB_TIM && detail != null) {
-                FloatingActionButton(onClick = { onAddTim(detail.id) }) {
+            if (isOwner && (tab == TAB_TIM || tab == TAB_PERTANDINGAN) && detail != null) {
+                FloatingActionButton(onClick = {
+                    if (tab == TAB_TIM) onAddTim(detail.id) else onAddPertandingan(detail.id)
+                }) {
                     Icon(AppIcons.Add, contentDescription = stringResource(R.string.cd_add))
                 }
             }
@@ -140,7 +148,19 @@ fun TurnamenDetailScreen(
                         Tab(selected = tab == i, onClick = { tab = i }, text = { Text(stringResource(res)) })
                     }
                 }
-                if (tab == TAB_TIM) {
+                if (tab == TAB_PERTANDINGAN) {
+                    PertandinganTab(
+                        query = state.ptdQuery,
+                        onQuery = viewModel::onPtdQuery,
+                        status = state.ptdStatus,
+                        onStatus = viewModel::onPtdStatus,
+                        data = state.pertandingan,
+                        isOwner = isOwner,
+                        onRetry = viewModel::reload,
+                        onEdit = { p -> onEditPertandingan(d.data.id, p.id) },
+                        onDelete = { p -> ptdToDelete = p },
+                    )
+                } else if (tab == TAB_TIM) {
                     TimTab(
                         query = state.timQuery,
                         onQuery = viewModel::onTimQuery,
@@ -149,11 +169,22 @@ fun TurnamenDetailScreen(
                         onOpenTim = onOpenTim,
                     )
                 } else {
-                    // Klasemen, Pertandingan, dan Pengumuman dikerjakan pada pertemuan 13 dan 14
+                    // Klasemen dan Pengumuman dikerjakan pada pertemuan 14
                     EmptyBox(stringResource(R.string.coming_soon))
                 }
             }
         }
+    }
+
+    ptdToDelete?.let { p ->
+        ConfirmDeleteDialog(
+            text = stringResource(R.string.dialog_delete_pertandingan, p.timANama, p.timBNama),
+            onConfirm = {
+                ptdToDelete = null
+                viewModel.deletePertandingan(p.id)
+            },
+            onDismiss = { ptdToDelete = null },
+        )
     }
 
     if (showDelete && detail != null) {

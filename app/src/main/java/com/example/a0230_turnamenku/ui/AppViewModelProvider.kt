@@ -10,6 +10,7 @@ import com.example.a0230_turnamenku.ui.auth.LoginViewModel
 import com.example.a0230_turnamenku.ui.auth.RegisterViewModel
 import com.example.a0230_turnamenku.ui.home.HomeViewModel
 import com.example.a0230_turnamenku.ui.pemain.PemainFormViewModel
+import com.example.a0230_turnamenku.ui.pertandingan.PertandinganFormViewModel
 import com.example.a0230_turnamenku.ui.profile.ProfileViewModel
 import com.example.a0230_turnamenku.ui.tim.TimDetailViewModel
 import com.example.a0230_turnamenku.ui.tim.TimFormViewModel
@@ -34,6 +35,7 @@ object AppViewModelProvider {
                 createSavedStateHandle(),
                 app().container.turnamenRepository,
                 app().container.timRepository,
+                app().container.pertandinganRepository,
             )
         }
         initializer { TimFormViewModel(createSavedStateHandle(), app().container.timRepository) }
@@ -45,5 +47,12 @@ object AppViewModelProvider {
             )
         }
         initializer { PemainFormViewModel(createSavedStateHandle(), app().container.timRepository) }
+        initializer {
+            PertandinganFormViewModel(
+                createSavedStateHandle(),
+                app().container.timRepository,
+                app().container.pertandinganRepository,
+            )
+        }
     }
 }

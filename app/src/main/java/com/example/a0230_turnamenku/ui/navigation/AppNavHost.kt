@@ -21,6 +21,7 @@ import com.example.a0230_turnamenku.ui.auth.RegisterScreen
 import com.example.a0230_turnamenku.ui.components.LoadingBox
 import com.example.a0230_turnamenku.ui.home.HomeScreen
 import com.example.a0230_turnamenku.ui.pemain.PemainFormScreen
+import com.example.a0230_turnamenku.ui.pertandingan.PertandinganFormScreen
 import com.example.a0230_turnamenku.ui.profile.ProfileScreen
 import com.example.a0230_turnamenku.ui.tim.TimDetailScreen
 import com.example.a0230_turnamenku.ui.tim.TimFormScreen
@@ -117,6 +118,8 @@ private fun NavContent(state: SessionState) {
                     onEdit = { id -> nav.navigate(turnamenForm(id)) },
                     onOpenTim = { id -> nav.navigate(timDetail(id)) },
                     onAddTim = { id -> nav.navigate(timForm(id)) },
+                    onAddPertandingan = { id -> nav.navigate(pertandinganForm(id)) },
+                    onEditPertandingan = { turnamenId, id -> nav.navigate(pertandinganForm(turnamenId, id)) },
                 )
             }
         }
@@ -151,6 +154,15 @@ private fun NavContent(state: SessionState) {
             ),
         ) {
             PemainFormScreen(onBack = { nav.popBackStack() })
+        }
+        composable(
+            AppRoute.PERTANDINGAN_FORM.pattern,
+            arguments = listOf(
+                navArgument(ARG_TURNAMEN_ID) { type = NavType.IntType },
+                navArgument(ARG_ID) { type = NavType.IntType; defaultValue = NO_ID },
+            ),
+        ) {
+            PertandinganFormScreen(onBack = { nav.popBackStack() })
         }
     }
 }
