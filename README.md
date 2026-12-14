@@ -53,29 +53,29 @@ Jika aplikasi tidak bisa terhubung, pastikan API berjalan dan port 3000 diizinka
 
 Berikut adalah linimasa pengembangan aplikasi TurnamenKu yang direkonstruksi berdasarkan riwayat git commit:
 
-### 📅 Minggu 1 - Pertemuan 9 (7 Desember 2026)
+### 📅 Minggu 1 - Pertemuan 9 (03 Desember 2026 - 10 Desember 2026)
 
 - **Setup Project dan Dependensi** (`25c5178`): Dependensi Retrofit, Navigation Compose, DataStore, dan kotlinx-serialization.
 - **Izin dan Konfigurasi Jaringan** (`1780d74`): Izin internet dan network security config untuk koneksi ke API lokal.
 - **String Resource** (`1f99bb9`): Teks antarmuka aplikasi dikumpulkan di `strings.xml`.
 
-### 📅 Minggu 2 - Pertemuan 10 (7 Desember 2026)
+### 📅 Minggu 2 - Pertemuan 10 (03 Desember 2026 - 10 Desember 2026)
 
 - **Lapisan Data dan Jaringan** (`0d33996`, `61d8952`, `3eb279f`, `3209585`): DTO, `ApiService`, sesi di DataStore, klien jaringan dengan refresh token otomatis, dan repository.
 - **Komponen UI dan Navigasi** (`391506c`, `feeeb02`): Komponen yang dipakai ulang, rute `AppRoute`, dan pabrik ViewModel.
 - **Autentikasi dan Profil** (`65ab57d`, `cf7ca3f`, `b4be8d0`): Layar Login, Register, Profil, dan Logout.
 
-### 📅 Minggu 3 - Pertemuan 11 (7 Desember 2026)
+### 📅 Minggu 3 - Pertemuan 11 (03 Desember 2026 - 10 Desember 2026)
 
 - **Turnamen** (`6fc5b94`, `bfe3741`, `e00b9dd`): Beranda dengan pencarian dan filter, form tambah dan ubah, serta detail turnamen dengan daftar tim.
 
-### 📅 Minggu 4 - Pertemuan 12 (7 Desember 2026)
+### 📅 Minggu 4 - Pertemuan 12 (03 Desember 2026 - 10 Desember 2026)
 
 - **Tim dan Pemain** (`7a204dc`, `1c6ee3a`): Form dan detail tim, serta form pemain.
 - **NavHost dan MainActivity** (`0db24c8`): Seluruh layar dihubungkan dalam satu `NavHost`.
 - **Tangkapan Layar** (`99ea753`, `8fd165e`): Screenshot aplikasi di folder `docs/` dan tautannya di README.
 
-### 📅 Minggu 5 - Pertemuan 13 (14 Desember 2026)
+### 📅 Minggu 5 - Pertemuan 13 (10 Desember 2026 - 17 Desember 2026)
 
 - **Pertandingan dan Input Skor** (`cfca8e0`, `a487970`, `3777e33`): String resource, DTO, endpoint, dan repository pertandingan.
 - **Komponen Dropdown dan Pemilih Jam** (`3a652b4`): `DropdownField` dan `TimeField` untuk memilih tim dan jam.
