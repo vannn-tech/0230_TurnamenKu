@@ -80,7 +80,7 @@ Berikut adalah linimasa pengembangan aplikasi TurnamenKu yang direkonstruksi ber
 - **Pertandingan dan Input Skor** (`cfca8e0`, `a487970`, `3777e33`): String resource, DTO, endpoint, dan repository pertandingan.
 - **Komponen Dropdown dan Pemilih Jam** (`3a652b4`): `DropdownField` dan `TimeField` untuk memilih tim dan jam.
 - **Tab dan Form Pertandingan** (`ea1464f`, `94827ec`, `2142fff`, `153a508`): Tab Pertandingan dengan pencarian dan filter status, form tambah dan ubah dengan input dan koreksi skor, hapus dengan konfirmasi, dan tampilan khusus panitia pemilik.
-- **Dokumentasi** (`belum ada`): Pembaruan README.
+- **Dokumentasi** (`886b1d0`): Pembaruan README.
 
 ### 🗓️ Rencana
 
